@@ -59,7 +59,7 @@
  * @property {int}                  id                          The element ID.
  * @property {$.oColumn}            oColumnObject               The column object associated to the element.
  */
-$.oElement = function( id, oColumnObject){
+exports.oElement = function( id, oColumnObject){
   this._type = "element";
 
   this.id = id;
@@ -73,7 +73,7 @@ $.oElement = function( id, oColumnObject){
  * @name $.oElement#name
  * @type {string}
  */
-Object.defineProperty($.oElement.prototype, 'name', {
+Object.defineProperty(exports.oElement.prototype, 'name', {
     get : function(){
          return element.getNameById(this.id)
     },
@@ -89,7 +89,7 @@ Object.defineProperty($.oElement.prototype, 'name', {
  * @name $.oElement#path
  * @type {string}
  */
-Object.defineProperty($.oElement.prototype, 'path', {
+Object.defineProperty(exports.oElement.prototype, 'path', {
     get : function(){
          return fileMapper.toNativePath(element.completeFolder(this.id))
     }
@@ -101,7 +101,7 @@ Object.defineProperty($.oElement.prototype, 'path', {
  * @name $.oElement#drawings
  * @type {$.oDrawing[]}
  */
-Object.defineProperty($.oElement.prototype, 'drawings', {
+Object.defineProperty(exports.oElement.prototype, 'drawings', {
   get : function(){
     var _drawingsNumber = Drawing.numberOf(this.id);
     var _drawings = [];
@@ -118,7 +118,7 @@ Object.defineProperty($.oElement.prototype, 'drawings', {
  * @name $.oElement#format
  * @type {string}
  */
-Object.defineProperty($.oElement.prototype, 'format', {
+Object.defineProperty(exports.oElement.prototype, 'format', {
   get : function(){
     var _type = element.pixmapFormat(this.id);
     if (element.vectorType(this.id)) _type = "TVG";
@@ -132,7 +132,7 @@ Object.defineProperty($.oElement.prototype, 'format', {
  * @name $.oElement#palettes
  * @type {$.oPalette[]}
  */
-Object.defineProperty($.oElement.prototype, 'palettes', {
+Object.defineProperty(exports.oElement.prototype, 'palettes', {
   get: function(){
     var _paletteList = PaletteObjectManager.getPaletteListByElementId(this.id);
     var _palettes = [];
@@ -156,7 +156,7 @@ Object.defineProperty($.oElement.prototype, 'palettes', {
  *
  * @return {$.oDrawing}      The added drawing
  */
-$.oElement.prototype.addDrawing = function( atFrame, name, filename, convertToTvg ){
+exports.oElement.prototype.addDrawing = function( atFrame, name, filename, convertToTvg ){
   if (typeof atFrame === 'undefined') var atFrame = 1;
   if (typeof filename === 'undefined') var filename = null;
   var nameByFrame = this.$.app.preferences.XSHEET_NAME_BY_FRAME;
@@ -205,7 +205,7 @@ $.oElement.prototype.addDrawing = function( atFrame, name, filename, convertToTv
  *
  * @return  {$.oDrawing}      The drawing found by the search
  */
-$.oElement.prototype.getDrawingByName = function ( name ){
+exports.oElement.prototype.getDrawingByName = function ( name ){
   var _drawings = this.drawings;
   for (var i in _drawings){
     if (_drawings[i].name == name) return _drawings[i];
@@ -220,7 +220,7 @@ $.oElement.prototype.getDrawingByName = function ( name ){
  *
  * @return  {$.oDrawing}      The drawing found by the search
  */
- $.oElement.prototype.getDrawingById = function ( id ){
+ exports.oElement.prototype.getDrawingById = function ( id ){
   var _drawings = this.drawings;
   for (var i in _drawings){
     if (_drawings[i].id == id) return _drawings[i];
@@ -234,7 +234,7 @@ $.oElement.prototype.getDrawingByName = function ( name ){
  * @param   {int}           [listIndex]              The index in the element palette list at which to add the newly linked palette
  * @return  {$.oPalette}    The linked element palette.
  */
-$.oElement.prototype.linkPalette = function ( oPaletteObject , listIndex){
+exports.oElement.prototype.linkPalette = function ( oPaletteObject , listIndex){
   var _paletteList = PaletteObjectManager.getPaletteListByElementId(this.id);
   if (typeof listIndex === 'undefined') var listIndex = _paletteList.numPalettes;
 
@@ -250,7 +250,7 @@ $.oElement.prototype.linkPalette = function ( oPaletteObject , listIndex){
  * @param {$.oPalette} oPaletteObject
  * @return {bool} the success of the unlinking process.
  */
-$.oElement.prototype.unlinkPalette = function (oPaletteObject) {
+exports.oElement.prototype.unlinkPalette = function (oPaletteObject) {
   var _palettes = this.palettes;
   var _ids = _palettes.map(function(x){return x.id});
   var _paletteId = oPaletteObject.id;
@@ -275,7 +275,7 @@ $.oElement.prototype.unlinkPalette = function (oPaletteObject) {
  * @param   {string}     [name]              The new name for the duplicated element.
  * @return  {$.oElement}      The duplicate element
  */
-$.oElement.prototype.duplicate = function(name){
+exports.oElement.prototype.duplicate = function(name){
   if (typeof name === 'undefined') var name = this.name;
 
   var _fieldGuide = element.fieldChart(this.id);
