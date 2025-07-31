@@ -498,8 +498,8 @@ exports.oColumn.prototype.interpolateValueAtFrame = function(percentage, frameNu
   if (typeof frameNumber === 'undefined') var frameNumber = this.$.scn.currentFrame;
   if (typeof percentage === 'undefined') var percentage = 50;
 
-  $.log(frameNumber)
-  $.log(this.frames[frameNumber])
+  this.$.log(frameNumber)
+  this.$.log(this.frames[frameNumber])
   var _frame = this.frames[frameNumber];
   var _leftKey = _frame.keyframeLeft;
   var _rightKey = _frame.keyframeRight;
